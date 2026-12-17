@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Simulação acadêmica de cadastro de produtos e controle de estoque da Casa do Pão.">
+  <link rel="shortcut icon" href="favicon.ico" type="pao">
+  <title>Casa do Pão|Simulação</title>
+  <link rel="stylesheet" href="Casa_do_Pao (1).css">
+  <script src="Casa_do_Pao (1).js" defer></script>
+</head>
+<body>
+  <header>
+    <small>PROJETO INTEGRADOR •  ADS</small>
+    <h1>Casa do Pão</h1>
+    <p>Simulação acadêmica. Os registros são guardados neste navegador.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. Cadastrar produto</h2>
+      <form id="cad">
+        <label>Nome
+          <input id="nome" maxlength="60" required placeholder="Ex. Pão doce">
+        </label>
+        <label>Unidade
+          <select id="un">
+            <option>un</option>
+            <option>kg</option>
+          </select>
+        </label>
+        <label>Preço por un ou kg (R$)
+          <input id="preco" required inputmode="decimal" autocomplete="off" placeholder="0,00">
+        </label>
+        <button type="submit">Cadastrar</button>
+      </form>
+      <output id="msg" role="status" aria-live="polite"></output>
+    </section>
+
+    <section>
+      <h2>2. Movimentar estoque</h2>
+      <form id="mov">
+        <label>Produto
+          <select id="prod" required></select>
+        </label>
+        <label>Operação
+          <select id="tipo">
+            <option>Produção</option>
+            <option>Venda</option>
+            <option>Perda</option>
+          </select>
+        </label>
+        <label>Quantidade
+          <input id="qtd" required inputmode="decimal" autocomplete="off" placeholder="0">
+        </label>
+        <label id="mot" hidden>Motivo da perda
+          <input id="motivo" maxlength="80">
+        </label>
+        <button type="submit">Registrar</button>
+      </form>
+      <output id="info" role="status" aria-live="polite"></output>
+    </section>
+
+    <section>
+      <h2>Estoque disponível</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Produto</th>
+              <th>Preço</th>
+              <th>Produção</th>
+              <th>Vendas (qtd.)</th>
+              <th>Perdas</th>
+              <th>Saldo</th>
+            </tr>
+          </thead>
+          <tbody id="estoque"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Histórico da sessão</h2>
+      <strong id="total"></strong>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Horário</th>
+              <th>Produto</th>
+              <th>Operação</th>
+              <th>Quantidade</th>
+              <th>Valor da venda</th>
+              <th>Motivo</th>
+            </tr>
+          </thead>
+          <tbody id="hist"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
